@@ -161,3 +161,117 @@ forms.forEach(form => {
 document.querySelectorAll('[data-year]').forEach(element => {
     element.textContent = new Date().getFullYear();
 });
+
+
+
+const API = 'https://vpic.nhtsa.dot.gov/api/vehicles';
+const year = document.getElementById('year');
+const make = document.getElementById('make');
+const model = document.getElementById('model');
+const manual = document.getElementById('manual');
+const manualMake = document.getElementById('manual-make');
+const manualModel = document.getElementById('manual-model');
+const status = document.getElementById('vehicle-status');
+let requestId = 0;
+let makesCache;
+const modelCache = new Map();
+
+for (let y = new Date().getFullYear() + 1; y >= 1900; y--) {
+  year.add(new Option(y, y));
+}
+
+function reset(select, placeholder) {
+  select.replaceChildren(new Option(placeholder, ''));
+  select.disabled = true;
+}
+
+async function getData(endpoint) {
+  const response = await fetch(`${API}/${endpoint}?format=json`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  if (!Array.isArray(data.Results)) throw new Error('Invalid response');
+  return data.Results;
+}
+
+async function loadMakes() {
+  const id = ++requestId;
+  reset(make, 'Select Make');
+  reset(model, 'Select Model');
+  status.textContent = '';
+  if (!year.value || manual.checked) return;
+  reset(make, 'Loading makes...');
+  try {
+    makesCache ??= (await getData('GetAllMakes'))
+      .filter(m => m.Make_Name && m.Make_ID)
+      .sort((a, b) => a.Make_Name.localeCompare(b.Make_Name));
+    if (id !== requestId) return;
+    reset(make, 'Select Make');
+    for (const m of makesCache) {
+      const option = new Option(m.Make_Name, m.Make_Name);
+      option.dataset.id = m.Make_ID;
+      make.add(option);
+    }
+    make.disabled = false;
+  } catch (error) {
+    if (id !== requestId) return;
+    reset(make, 'Unable to load makes');
+    status.textContent = 'Could not load makes. Try another year or enter your vehicle manually.';
+  }
+}
+
+async function loadModels() {
+  const id = ++requestId;
+  reset(model, 'Select Model');
+  status.textContent = '';
+  if (!year.value || !make.value || manual.checked) return;
+  const makeId = make.selectedOptions[0].dataset.id;
+  const key = `${year.value}/${makeId}`;
+  reset(model, 'Loading models...');
+  try {
+    if (!modelCache.has(key)) {
+      const results = await getData(`GetModelsForMakeIdYear/makeId/${makeId}/modelyear/${year.value}`);
+      const names = [...new Set(results.map(m => m.Model_Name).filter(Boolean))];
+      modelCache.set(key, names.sort((a, b) => a.localeCompare(b)));
+    }
+    if (id !== requestId) return;
+    const models = modelCache.get(key);
+    reset(model, models.length ? 'Select Model' : 'No models found');
+    for (const name of models) model.add(new Option(name, name));
+    model.disabled = models.length === 0;
+    if (!models.length) status.textContent = 'No models found for this year and make. Enter your vehicle manually.';
+  } catch (error) {
+    if (id !== requestId) return;
+    reset(model, 'Unable to load models');
+    status.textContent = 'Could not load models. Try selecting the make again or enter your vehicle manually.';
+  }
+}
+
+function setManualMode() {
+  const active = manual.checked;
+  make.hidden = model.hidden = active;
+  manualMake.hidden = manualModel.hidden = !active;
+  manualMake.disabled = manualModel.disabled = !active;
+  document.getElementById('make-label').htmlFor = active ? 'manual-make' : 'make';
+  document.getElementById('model-label').htmlFor = active ? 'manual-model' : 'model';
+  loadMakes();
+  if (year.value && Number(year.value) < 1996) {
+    status.textContent = 'Model years before 1996 require manual make and model entry.';
+  }
+}
+
+year.addEventListener('change', () => {
+  const older = Boolean(year.value) && Number(year.value) < 1996;
+  manual.checked = older;
+  manual.disabled = older;
+  setManualMode();
+});
+make.addEventListener('change', loadModels);
+manual.addEventListener('change', setManualMode);
+
+// When embedding in a larger form, prevent submission while lookup is incomplete.
+document.getElementById('vehicle-form').addEventListener('submit', event => {
+  if (!manual.checked && (!make.value || !model.value || make.disabled || model.disabled)) {
+    event.preventDefault();
+    status.textContent = 'Select a year, make and model, or enter your vehicle manually.';
+  }
+});

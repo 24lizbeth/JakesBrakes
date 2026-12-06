@@ -3,21 +3,21 @@
    Change these values to update the palette and layout throughout the site.
    ===================================================================== */
 :root {
-    --color-peach: #FFDBBB;
-    --color-stone: #CCBEB1;
-    --color-taupe: #997E67;
-    --color-brown: #664930;
-    --color-dark: #774f36;
-    --color-orange: #B95212;
-    --color-orange-hover: #923E0C;
+    --color-peach: #fdcfcf;
+    --color-stone: #d4acac;
+    --color-taupe: #ad8b8b;
+    --color-red: #c51010;
+    --color-dark: #880a0a;
+    --color-orange: #700909;
+    --color-red-hover: #e41111;
     --color-white: #FFFFFF;
     --color-text: #35271F;
-    --color-muted: #665B54;
+    --color-muted: #700909;
     --background-main: #FFFFFF;
-    --background-soft: #FAF7F3;
-    --background-warm: #F2E7DC;
-    --background-dark: #5a3f2e;
-    --background-nav-scroll: rgba(100, 83, 67, 0.39);
+    --background-soft: #faf3f3;
+    --background-warm: #681717;
+    --background-dark: #700909;
+    --background-nav-scroll: #70090934;
     --border-color: #D9CEC3;
     --font-main: 'Science Gothic', Arial, sans-serif;
     --font-body: 'Science Gothic', Arial, sans-serif;
@@ -118,7 +118,10 @@ p {
     background: var(--background-warm);
  }
 .accent { 
-    color: var(--color-orange);
+    color: var(--color-dark);
+ }
+ .accent-light { 
+    color: var(--color-white);
  }
 .eyebrow { 
     display: block;
@@ -127,7 +130,7 @@ p {
       font-weight: 700; 
       text-transform: uppercase; 
       letter-spacing: .14em; 
-      color: var(--color-brown); 
+      color: var(--color-red); 
     }
 .lead { 
     font-size: clamp(16px, 1.4vw, 20px);
@@ -137,9 +140,13 @@ p {
      max-width: 850px;
       margin-bottom: 34px; 
     }
-.section-head p {
-     color: var(--color-muted);
+.section-head-light p {
+     color: var(--color-peach);
      }
+ .section-head p {
+     color: var(--color-red-hover);
+     }
+     
 .button { display: inline-flex; 
     align-items: center; 
     justify-content: center; 
@@ -164,6 +171,7 @@ p {
 .button-light { 
     background: var(--color-peach);
      color: var(--color-dark);
+     border: 2px solid var(--background-dark)
      }
 .button-light:hover { 
     background: var(--color-white);
@@ -171,10 +179,10 @@ p {
 .button-outline {
      background: transparent; 
      color: var(--color-dark); 
-     border-color: var(--color-brown);
+     border-color: var(--color-red);
      }
 .button-outline:hover { 
-    background: var(--color-brown); 
+    background: var(--color-red); 
     color: var(--color-white); 
 }
 .text-link { 
@@ -200,7 +208,7 @@ p {
      padding: 12px; }
 .skip-link:focus { top: 12px; }
 
-/* NAVIGATION | Clear initially, translucent brown on scroll */
+/* NAVIGATION | Clear initially, translucent red on scroll */
 .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: var(--nav-height); color: var(--color-white); transition: background .25s, box-shadow .25s; }
 .site-header.scrolled, .site-header.menu-open { background: var(--background-nav-scroll); backdrop-filter: blur(12px); box-shadow: 0 3px 20px #39271c18; }
 .nav-shell { height: 100%; display: grid; grid-template-columns: 1fr 1fr 132px 1fr 1fr; align-items: center; justify-items: center; gap: 15px; }
@@ -213,14 +221,14 @@ p {
 .dropdown-menu { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 285px; padding: 10px; margin: 0; list-style: none; background: var(--background-dark); color: white; border-radius: var(--radius); box-shadow: var(--shadow); visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu, .nav-dropdown.open .dropdown-menu { visibility: visible; opacity: 1; pointer-events: auto; }
 .dropdown-menu a { display: block; padding: 12px 14px; text-decoration: none; font-size: 14px; border-radius: 4px; }
-.dropdown-menu a:hover, .dropdown-menu a:focus { background: var(--color-brown); }
+.dropdown-menu a:hover, .dropdown-menu a:focus { background: var(--color-red); }
 .mobile-toggle, .mobile-menu { display: none; }
 
 /* HOME HERO | Original skyline and transparent van, no added branding */
 .hero { 
     position: relative; 
     isolation: isolate; 
-    background: #B9D5DF url('assets/chicago_skyline_img.webp') center 55% / cover no-repeat; 
+    background: #B9D5DF url('assets/Austin_skyline.png') center 55% / cover no-repeat; 
     min-height: clamp(10px, 48vw, 940px); 
     display: flex; 
     align-items: center; 
@@ -232,7 +240,7 @@ p {
     position: absolute; 
     z-index: -1; 
     inset: 0; 
-    background: linear-gradient(180deg, rgba(37,26,19,.75), transparent 23%), linear-gradient(90deg, rgba(255,255,255,.93) 0%, rgba(255,255,255,.75) 35%, rgba(255,255,255,0) 68%); 
+    background: linear-gradient(180deg, rgba(37, 20, 19, 0.712), transparent 23%), linear-gradient(90deg, rgba(255,255,255,.93) 0%, rgba(255,255,255,.75) 35%, rgba(255,255,255,0) 68%); 
 }
 .hero-inner { 
     display: flex;
@@ -262,11 +270,46 @@ p {
      width: 100%;
      }
 .promise-strip { 
-    background: var(--color-brown); color: white; padding: 17px var(--gutter); }
+    background: var(--color-red); color: white; padding: 17px var(--gutter); }
 .promise-strip .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 26px; width: min(var(--content-width), 100%); }
 .promise-strip span { font-weight: 700; text-transform: uppercase; font-size: clamp(12px, 1.4vw, 19px); letter-spacing: .09em; }
 .promise-strip span + span::before { content: '•'; margin-right: 22px; color: var(--color-peach); }
-
+.request-service {
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    min-height: 49px; 
+    padding: 12px 23px; 
+    border: 1px solid transparent; 
+    border-radius: 5px; 
+    background: var(--color-orange);
+     color: var(--color-white);
+      font-weight: 700; 
+      font-size: 15px; 
+      line-height: 1.3; 
+      text-decoration: none; 
+      text-align: center;
+    transition: background .2s, transform .2s; 
+    
+}
+.request-service:hover{
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    min-height: 49px; 
+    padding: 12px 23px; 
+    border: 1px solid var(--color-orange); 
+    border-radius: 5px; 
+    background: var(--color-white);
+     color: var(--color-orange);
+      font-weight: 700; 
+      font-size: 15px; 
+      line-height: 1.3; 
+      text-decoration: none; 
+      text-align: center;
+    transition: background .2s, transform .2s; 
+    
+}
 /* SERVICE CARDS AND SPLIT CONTENT */
 .home-services { 
     display: grid; 
@@ -338,10 +381,20 @@ p {
 .faq-list details { border-bottom: 1px solid var(--border-color); padding: 19px 0; }
 .faq-list summary { font-size: 18px; font-weight: 700; }
 .faq-list details p { padding-top: 13px; margin-bottom: 0; color: var(--color-muted); }
-.estimate-banner { background: var(--color-brown); color: white; padding: 42px 0; }
+.estimate-banner { 
+    background: var(--color-white); 
+    color: var(--color-dark); 
+    padding: 42px 0; 
+    border-top: 2px solid var(--background-dark);
+}
+.estimate-banner span { 
+    
+    color: var(--color-muted); 
+   
+}
 .estimate-banner .wrap { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
 .estimate-banner h2 { margin-bottom: 8px; }
-.estimate-banner p { margin: 0; color: var(--color-peach); }
+.estimate-banner p { margin: 0; color: var(--color-dark); }
 
 /* INTAKE FORM */
 .form-panel { background: white; border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(20px, 2.5vw, 33px); scroll-margin-top: 20px; }
@@ -358,7 +411,7 @@ p {
 .checkbox-grid label { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; line-height: 1.45; cursor: pointer; }
 .checkbox-grid input { margin: 3px 0 0; accent-color: var(--color-orange); width: 16px; height: 16px; flex: 0 0 16px; }
 .form-panel button { width: 100%; }
-.form-status { font-size: 13px; margin: 0; color: var(--color-brown); }
+.form-status { font-size: 13px; margin: 0; color: var(--color-red); }
 .captcha-placeholder { border: 1px dashed var(--border-color); border-radius: 4px; padding: 13px; background: var(--background-soft); color: var(--color-muted); font-size: 12px; }
 .captcha-widget { max-width: 100%; overflow-x: auto; }
 .form-note { font-size: 11px; color: var(--color-muted); margin: 0; }
@@ -378,6 +431,11 @@ p {
     gap: 200px;
     margin: auto;
     
+}
+
+.vehicle-grid{
+    display: flex;
+    justify-content: space-between;
 }
 /* BLOG ARTICLES */
 .blog-article { padding: 42px 0; border-bottom: 1px solid var(--border-color); scroll-margin-top: 20px; max-width: 1000px; margin: auto; }
